@@ -1,5 +1,5 @@
 import { defineConfig } from 'eslint/config'
-import stylisticEslintPluginTs from '@stylistic/eslint-plugin-ts'
+import stylisticEslintPlugin from '@stylistic/eslint-plugin'
 import typescriptEslintEslintPlugin from '@typescript-eslint/eslint-plugin'
 import globals from 'globals'
 import tsParser from '@typescript-eslint/parser'
@@ -17,7 +17,7 @@ const compat = new FlatCompat({
 export default defineConfig([{
   extends: compat.extends('eslint:recommended', 'plugin:@typescript-eslint/recommended'),
   plugins: {
-    '@stylistic/ts': stylisticEslintPluginTs,
+    '@stylistic': stylisticEslintPlugin,
     '@typescript-eslint': typescriptEslintEslintPlugin
   },
   languageOptions: {
@@ -29,7 +29,7 @@ export default defineConfig([{
     sourceType: 'commonjs'
   },
   rules: {
-    '@stylistic/ts/indent': ['error', 2],
+    '@stylistic/indent': ['error', 2],
     '@typescript-eslint/array-type': 'error',
     '@typescript-eslint/prefer-function-type': 'error',
     '@typescript-eslint/member-ordering': ['error', {
@@ -92,18 +92,18 @@ export default defineConfig([{
     }
   },
   rules: {
-    '@stylistic/ts/comma-dangle': ['error', {
+    '@stylistic/comma-dangle': ['error', {
       arrays: 'always-multiline',
       exports: 'always-multiline',
       functions: 'only-multiline',
       imports: 'always-multiline',
       objects: 'always-multiline'
     }],
-    '@stylistic/ts/quotes': ['error', 'double', {
-      allowTemplateLiterals: true,
+    '@stylistic/quotes': ['error', 'double', {
+      allowTemplateLiterals: 'avoidEscape',
       avoidEscape: true
     }],
-    '@stylistic/ts/semi': 'error',
+    '@stylistic/semi': 'error',
     '@typescript-eslint/explicit-member-accessibility': ['error', {
       overrides: {
         constructors: 'no-public'

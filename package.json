@@ -40,11 +40,11 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin-ts": "^4.4.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
     "@typescript-eslint/eslint-plugin": "^8.79.0",
     "@typescript-eslint/parser": "^8.79.0",
     "eslint": "^10.17.0",
-    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-n": "^18.4.1",
     "globals": "^17.4.0",
     "standard": "^17.0.0"
   },
@@ -65,5 +65,12 @@
     "npm": "^11.6.1"
   },
   "engineStrict": true,
-  "type": "module"
+  "type": "module",
+  "allowScripts": {
+    "bufferutil@4.1.0": true,
+    "core-js-pure@3.40.0": true,
+    "erlpack@0.1.4": true,
+    "sqlite3@6.0.1": true,
+    "zlib-sync@0.1.10": true
+  }
 }

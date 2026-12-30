@@ -179,7 +179,7 @@ export default class ConniebotDatabase {
   }
 
   public async getUnsentErrors() {
-    return (await this.db).all<IUnsentErrorsRow[]>(`SELECT * FROM unsentErrors`);
+    return (await this.db).all<IUnsentErrorsRow[]>("SELECT * FROM unsentErrors");
   }
 
   public async addError(err: any) {
